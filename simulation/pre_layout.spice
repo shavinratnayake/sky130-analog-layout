@@ -1,0 +1,30 @@
+* Pre-layout differential amplifier simulation
+
+.lib "$PDK_ROOT/sky130A/libs.tech/ngspice/sky130.lib.spice" tt
+.include schematic/diff_amp.spice
+
+VDD VDD 0 1.8
+VINP INP 0 DC 0.9 AC 0.5
+VINN INN 0 DC 0.9 AC 0.5 180
+
+ITAIL TAIL 0 DC 100u
+CLOAD OUT 0 20f
+
+XAMP INP INN OUT VDD 0 TAIL diff_amp
+
+.control
+op
+print v(out) v(tail)
+print i(vdd)
+
+ac dec 100 1 1G
+let gain_db = db(v(out))
+meas ac dc_gain FIND gain_db AT=1
+let cutoff = dc_gain - 3
+meas ac bandwidth WHEN gain_db=cutoff FALL=1
+wrdata results/pre_layout_ac.dat gain_db
+quit
+.endc
+
+.end
+

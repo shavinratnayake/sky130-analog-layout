@@ -1,0 +1,27 @@
+# Layout backups
+layout/*backup*.mag
+layout/*checkpoint*.mag
+layout/*pre_bulk*.mag
+layout/*pre_inputs*.mag
+layout/*signal_routed*.mag
+
+# Intermediate extraction files
+*.ext
+layout/diff_amp.spice
+layout/diff_amp_final.spice
+layout/diff_amp_verify.spice
+
+# Debugging files
+layout/*geometry.txt
+layout/final_connections.txt
+layout/pex_results.txt
+project_files.txt
+
+# Duplicate simulation output
+simulation/post_layout_results.txt
+
+# Temporary files
+__pycache__/
+*.pyc
+*.log
+*~
